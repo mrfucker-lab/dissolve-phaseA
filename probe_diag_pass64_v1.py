@@ -349,6 +349,7 @@ def run_sampled(model, tok, items, target_of, gen, batch_rows=BATCH_ROWS):
             r['truncated'].append(bool(o['truncated']))
     for r in results:
         target = target_of(r['item'])
+        r['target'] = target
         r['n_correct'] = sum(1 for f in r['firsts']
                              if f is not None and f == target)
         r['pass'] = r['n_correct'] >= 1
